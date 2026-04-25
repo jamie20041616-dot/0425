@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的期末作品集 - 互動導覽介面</title>
+  <!-- 引入 p5.js 函式庫 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+  <!-- 引入 CSS 樣式表 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- p5.js 的 Canvas 將會在背景自動生成 -->
+  
+  <div class="ui-container">
+    <nav id="nav-buttons">
+      <h2>我的作品集</h2>
+      <p>運用 p5.js 繪圖技巧美化視覺</p>
+      
+      <div class="control-panel">
+        <button onclick="addWork()">增加</button>
+        <button id="btn-delete" onclick="toggleDeleteMode()">刪除</button>
+        <button id="btn-edit" onclick="toggleEditMode()">編輯</button>
+      </div>
+      <div id="work-list">
+        <!-- 透過 JS 動態生成按鈕 -->
+      </div>
+      <button id="btn-save" onclick="saveAllToLocal()" style="margin-top: auto;">儲存</button>
+    </nav>
+    
+    <div class="editor-container">
+      <!-- 簡單版 Word 工具列 -->
+      <div class="editor-toolbar">
+        <button onclick="formatText('bold')" title="粗體"><b>B</b></button>
+        <button onclick="formatText('italic')" title="斜體"><i>I</i></button>
+        <button onclick="formatText('underline')" title="底線"><u>U</u></button>
+        <button onclick="formatText('justifyLeft')" title="靠左對齊">靠左</button>
+        <button onclick="formatText('justifyCenter')" title="置中對齊">置中</button>
+      </div>
+      <!-- 可編輯的內容白板 -->
+      <div id="content-editor" contenteditable="true" oninput="saveCurrentWork()">
+        請點擊左側作品來開始編輯內容...
+      </div>
+    </div>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

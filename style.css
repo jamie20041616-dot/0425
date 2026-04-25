@@ -1,0 +1,148 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 防止出現卷軸，由 p5 填滿畫面 */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 讓 p5 的畫布固定在最底層 */
+canvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.ui-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+#nav-buttons {
+  width: 250px;
+  padding: 30px 20px;
+  /* 製作毛玻璃效果 (Glassmorphism) */
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#nav-buttons h2 {
+  margin: 0;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+#nav-buttons p {
+  color: #f0f0f0;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #fff;
+  transform: translateX(10px); /* 懸停時按鈕會稍微向右滑動，增加動態感 */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.editor-container {
+  flex-grow: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.editor-toolbar {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.editor-toolbar button {
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+#content-editor {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.5);
+  overflow-y: auto;
+  font-size: 16px;
+  line-height: 1.6;
+  outline: none;
+}
+
+#content-editor:focus {
+  border: 2px solid #99ccff;
+}
+
+.control-panel {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.control-panel button {
+  flex: 1;
+  padding: 8px 5px;
+  font-size: 14px;
+}
+
+#work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px); /* 若作品太多可捲動 */
+  padding-right: 5px;
+}
+
+.work-item {
+  display: flex;
+  gap: 5px;
+}
+
+.work-item button {
+  flex: 1;
+}
+
+.work-item button.move-btn {
+  flex: 0 0 35px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.work-item button.move-btn:hover {
+  transform: none; /* 取消原本按鈕往右平移的特效，確保版面不跑位 */
+  background-color: #e0e0e0;
+}
